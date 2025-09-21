@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<h2>Welcome {{ user.username }}</h2>
+
+<div class="stats">
+    <p>Total Fees Paid: ₹{{ total_paid }}</p>
+    <p>Total Fees Pending: ₹{{ total_pending }}</p>
+    {% if hostel_allocation %}
+        <p>Hostel Room: {{ hostel_allocation.room.room_number }}</p>
+    {% else %}
+        <p>No hostel room allocated yet.</p>
+    {% endif %}
+</div>
+
+<h3>Fee Status</h3>
+<canvas class="chart" data-type="doughnut" data-chart='{
+    "labels":["Paid","Pending"],
+    "datasets":[{"data":[{{ total_paid }},{{ total_pending }}],"backgroundColor":["#28a745","#dc3545"]}]
+}'></canvas>
+{% endblock %}

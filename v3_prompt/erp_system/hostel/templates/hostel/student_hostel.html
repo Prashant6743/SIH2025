@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}My Hostel{% endblock %}
+
+{% block content %}
+<h2>My Hostel Allocation</h2>
+
+{% if allocation %}
+    <p>Room Number: {{ allocation.room.room_number }}</p>
+    <p>Allocation Date: {{ allocation.allocation_date }}</p>
+{% else %}
+    <p>You have not been allocated a hostel room yet.</p>
+{% endif %}
+{% endblock %}

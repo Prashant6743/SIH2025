@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="stats">
+    <p>Total Students: {{ total_students }}</p>
+    <p>Total Fees Collected: ₹{{ total_fees }}</p>
+    <p>Total Rooms: {{ total_rooms }}</p>
+    <p>Occupied Rooms: {{ occupied_rooms }}</p>
+</div>
+
+<h3>Students per Course</h3>
+<canvas class="chart" data-type="bar" data-chart='{
+    "labels": [{% for s in students_per_course %}"{{ s.course }}",{% endfor %}],
+    "datasets":[{"label":"Number of Students","data":[{% for s in students_per_course %}{{ s.count }},{% endfor %}],"backgroundColor":"#007bff"}]
+}'></canvas>
+
+<h3>Room Occupancy</h3>
+<canvas class="chart" data-type="pie" data-chart='{
+    "labels":[{% for r in room_occupancy %}"{{ r.room_number }}",{% endfor %}],
+    "datasets":[{"data":[{% for r in room_occupancy %}{{ r.occupied }},{% endfor %}],"backgroundColor":["#007bff","#28a745","#ffc107","#dc3545"]}]
+}'></canvas>
+
+{% endblock %}
+
+

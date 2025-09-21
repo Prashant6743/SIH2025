@@ -1,0 +1,211 @@
+    <script type="text/javascript">
+  $(document).ready(function () {
+    $("#refresh-captcha").on("click", function () {
+      $.getJSON("/refresh_captcha/", function (data) {
+        $("#captcha_image").attr("src", data.image_url); // Update image
+        $("#captcha_key").val(data.key); // Update hidden input
+      });
+    });
+  });
+</script>
+<style type="text/css">
+  #captcha_image {
+    border: 1px solid #555 !important;
+  }
+
+  .login-form {
+    border-radius: 15px !important;
+    -moz-border-radius: 15px !important;
+    -webkit-border-radius: 15px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+  }
+
+  .input-group-text {
+    background: color-mix(in srgb, var(--accent-color), transparent 15%);
+    font-weight: bold !important;
+    color: white !important;
+    padding: 4px 16px !important;
+  }
+
+  .form-control {
+    border-radius: 8px !important;
+    border: 2px solid #e9ecef !important;
+    padding: 12px 15px !important;
+    font-size: 14px !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .form-control:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25) !important;
+  }
+
+  .form-label {
+    font-weight: 600 !important;
+    color: #495057 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border: none !important;
+    padding: 12px 30px !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4) !important;
+  }
+</style>
+<!-- Hero Section -->
+<section
+  id="hero"
+  class="hero section"
+  style="padding-top: 20px !important; min-height: 100vh !important; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"
+>
+  <div class="container">
+    {% if messages %} {% for message in messages %}
+    <p class="text-{{message.tags}}">{{ message }}</p>
+    {% endfor %} {% endif %}
+    <div class="row gy-4">
+      <div
+        class="col-lg-4 order-2 order-lg-1 d-flex flex-column justify-content-center"
+        style="color: white;"
+      >
+        <h1 data-aos="fade-up" style="font-size: 2.5rem; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Student Application<br />Portal</h1>
+        <p data-aos="fade-up" data-aos-delay="100" style="font-size: 1.1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">
+          Begin your educational journey with us. Apply now for admission.
+        </p>
+      </div>
+      <div class="col-lg-8 order-1 order-lg-2 hero-img" data-aos="zoom-out">
+        <div
+          class="p-3 p-lg-4 pb-0"
+          data-aos="fade-up"
+          data-aos-duration="2000"
+          data-delay="2000"
+        >
+          <div class="mt-0 p-3 p-lg-4 login-form shadow pt-4" style="background: rgba(255,255,255,0.95); border-radius: 15px; backdrop-filter: blur(10px);">
+            <h3 class="text-center mb-4" style="color: #495057; font-weight: 700; font-size: 1.8rem;">Student Application Form</h3>
+            <form method="post" id="personForm" data-bv-live="enabled" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email</label>
+                  {{ form.email }}
+                  {% if form.email.errors %}
+                    <div class="text-danger">
+                      {% for error in form.email.errors %}
+                        <small>{{ error }}</small>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">OTP</label>
+                  {{ form.otp }}
+                  {% if form.otp.errors %}
+                    <div class="text-danger">
+                      {% for error in form.otp.errors %}
+                        <small>{{ error }}</small>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Name</label>
+                  {{ form.name }}
+                  {% if form.name.errors %}
+                    <div class="text-danger">
+                      {% for error in form.name.errors %}
+                        <small>{{ error }}</small>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Mobile Number</label>
+                  <div class="input-group">{{ form.mobno }}</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Organization</label>
+                  <div class="input-group">{{ form.org }}</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">ID Type</label>
+                  <div class="input-group">{{ form.idt }}</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">ID Number</label>
+                  <div class="input-group">{{ form.idno }}</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Department</label>
+                  <div class="input-group">{{ form.deptt }}</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Designation</label>
+                  <div class="input-group">{{ form.desig }}</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Referral Code</label>
+                  <div class="input-group">{{ form.rcode }}</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Gender</label>
+                  <div class="input-group">{{ form.gndr }}</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Age</label>
+                  <div class="input-group">{{ form.age }}</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Password</label>
+                  {{ form.password }}
+                  {% if form.password.errors %}
+                    <div class="text-danger">
+                      {% for error in form.password.errors %}
+                        <small>{{ error }}</small>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Confirm Password</label>
+                  {{ form.confirm_password }}
+                  {% if form.confirm_password.errors %}
+                    <div class="text-danger">
+                      {% for error in form.confirm_password.errors %}
+                        <small>{{ error }}</small>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Submit Application
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /Hero Section -->

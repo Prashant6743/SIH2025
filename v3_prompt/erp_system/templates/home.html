@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - College ERP{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Welcome to College ERP</h1>
+    <p>Manage Admissions, Fees, Hostel, Library and more!</p>
+    <a href="{% url 'login' %}">Login</a>
+    <a href="{% url 'signup' %}">Sign Up</a>
+</div>
+{% endblock %}
